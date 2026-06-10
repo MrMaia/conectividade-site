@@ -83,7 +83,7 @@ public_html/
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/MrMaia/conectividade-terceirizacoes.git
+   git clone https://github.com/MrMaia/conectividade-site.git
    ```
 
 2. Por ser um site estático, basta servir a pasta:
