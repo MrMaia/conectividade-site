@@ -1,0 +1,112 @@
+<div align="center">
+  <img src="assets/imgs/mediumlogo.png" alt="MovieAI Logo" width="180"/>
+
+  <h1>🎬 MovieAI</h1>
+  <p><strong>Recomendador de filmes aleatórios com dados em tempo real da API do TMDb</strong></p>
+
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"/>
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white"/>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"/>
+  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white"/>
+  <img src="https://img.shields.io/badge/status-arquivado-lightgrey?style=for-the-badge"/>
+</div>
+
+---
+
+> 🗃️ **Projeto arquivado.** Este repositório está preservado como registro da minha evolução como desenvolvedor. O projeto foi descontinuado e não receberá atualizações.
+
+---
+
+## 📸 Preview
+
+![Tela principal do MovieAI exibindo três recomendações de filmes](assets/imgs/preview.png)
+
+---
+
+## 🚀 Sobre o Projeto
+
+**MovieAI** foi desenvolvido como solução para o Desafio #30 da Rocketseat: uma página que recomenda filmes de forma aleatória, consumindo dados reais da API do [TMDb (The Movie Database)](https://www.themoviedb.org/).
+
+A cada clique no botão **"Nova recomendação"**, três filmes são sorteados e exibidos com pôster, título, nota, duração e ano de lançamento — tudo buscado dinamicamente da API.
+
+---
+
+## ✨ O que foi implementado
+
+- 🔹 **Consumo da API do TMDb** com `fetch` e `async/await`
+- 🔹 **Recomendações aleatórias** com:
+  - Sorteio de 3 filmes únicos por rodada
+  - Busca de detalhes individuais de cada filme (nota, duração, ano e pôster)
+- 🔹 **Formatação de dados** — duração convertida de minutos para `hh:mm:ss` e nota limitada a duas casas decimais
+- 🔹 **Truncamento de títulos longos** para manter o layout consistente
+- 📱 **Layout com Bootstrap 5** e ícones Phosphor
+- 🌑 **Tema escuro** com botão em gradiente roxo/rosa e fonte Outfit
+
+---
+
+## 🛠️ Tecnologias
+
+| Tecnologia | Uso |
+|---|---|
+| HTML5 | Estrutura da página |
+| CSS3 | Estilização customizada e tema escuro |
+| JavaScript | Consumo da API e manipulação do DOM |
+| Bootstrap 5 | Grid, espaçamentos e componentes |
+| API do TMDb | Dados dos filmes (título, nota, duração, pôster) |
+| Phosphor Icons | Ícones de estrela, relógio e calendário |
+
+---
+
+## 📁 Estrutura do Projeto
+
+```
+MovieAI/
+├── index.html
+├── README.md
+├── .env                    (não versionado — chave da API)
+├── css/
+│   ├── index.css
+│   └── resetcss.css
+├── js/
+│   ├── config.example.js
+│   ├── config.js           (não versionado — chave da API)
+│   └── scripts.js
+└── assets/
+    └── imgs/
+        ├── mediumlogo.png
+        ├── mediumposter.png
+        ├── mediumposter2.png
+        ├── mediumposter3.png
+        └── preview.png
+```
+
+---
+
+## ⚙️ Como Executar Localmente
+
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/MrMaia/MovieAI.git
+   ```
+
+2. Crie o arquivo de configuração com a sua chave de API do [TMDb](https://www.themoviedb.org/settings/api):
+   ```bash
+   cp js/config.example.js js/config.js
+   ```
+   Em seguida, substitua o valor de `apiKey` em `js/config.js` pela sua chave.
+
+3. Abra o arquivo `index.html` no navegador.
+
+> O projeto requer conexão com a internet para buscar os dados dos filmes.
+
+---
+
+## 📄 Aviso Legal
+
+> Os dados e imagens dos filmes são fornecidos pela API do [TMDb](https://www.themoviedb.org/) e pertencem aos seus respectivos detentores de direitos. Este projeto tem fins exclusivamente educacionais.
+
+---
+
+<div align="center">
+  <p>Feito com ❤️ por <strong>Allan Maia</strong></p>
+</div>
