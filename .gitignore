@@ -1,3 +1,11 @@
+# Dependências do build de CSS.
+# O assets/css/site.css compilado É versionado de propósito: o deploy é manual
+# por FTP e um clone limpo precisa renderizar sem rodar o build.
+node_modules/
+
+# Pacote de deploy gerado localmente
+conectividade-public_html.zip
+
 # Backups
 *.bak
 

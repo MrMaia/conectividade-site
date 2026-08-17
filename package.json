@@ -1,0 +1,19 @@
+{
+  "name": "conectividade-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site institucional da Conectividade Terceirizações LTDA",
+  "scripts": {
+    "build:css": "tailwindcss -i assets/css/src.css -o assets/css/site.css --minify",
+    "watch:css": "tailwindcss -i assets/css/src.css -o assets/css/site.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MrMaia/conectividade-site.git"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

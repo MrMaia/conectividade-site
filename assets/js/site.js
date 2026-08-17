@@ -6,53 +6,6 @@
 
   var ENDPOINT = "https://www.goftig.net/mail/conectividade.php";
 
-  /* ---------- Serviços (dados) ---------- */
-  var SERVICOS = [
-    { img: "assets/images/sv/1.jpg",  titulo: "Conservação e Limpeza",
-      texto: "Academias, escolas, shoppings, aeroportos, condomínios, indústrias e jardins são áreas de grande circulação que exigem cuidado redobrado com a limpeza e conservação." },
-    { img: "assets/images/sv/2.jpg",  titulo: "Apoio Administrativo",
-      texto: "Apoiamos a área administrativa na elaboração, execução e controle de projetos, suporte gerencial, gestão de contratos e atendimento de serviços de copa e recepção." },
-    { img: "assets/images/sv/3.jpg",  titulo: "Recepção e Atendimento",
-      texto: "Criamos um clima agradável de boas-vindas e um fluxo eficiente de pessoas, atuando em segmentos hospitalar, médico, empresarial, comercial, industrial e público." },
-    { img: "assets/images/sv/4.jpg",  titulo: "Operação Portuária de Combustíveis",
-      texto: "Através de terminais portuários, oferecemos serviços de suporte às operações portuárias e sistemas de comunicação para abastecimento de combustível a navios." },
-    { img: "assets/images/sv/5.jpg",  titulo: "Cálculos em Folha de Pagamento",
-      texto: "Realizamos o cálculo da folha de pagamento com precisão — afinal, o menor erro pode gerar transtornos na vida do colaborador e na situação financeira e legal da empresa." },
-    { img: "assets/images/sv/6.jpg",  titulo: "Consultoria em processos de DP",
-      texto: "Auditoria interna do departamento pessoal que examina procedimentos e avalia a eficiência do setor, identificando incorreções e pagamentos indevidos de verbas." },
-    { img: "assets/images/sv/7.jpg",  titulo: "Diagnóstico em processos de DP",
-      texto: "Exploramos e diagnosticamos problemas com precisão — como aumento do absenteísmo — por meio de pesquisa de clima e levantamento de dados por setor e colaborador." },
-    { img: "assets/images/sv/11.jpg", titulo: "Segurança Desarmada",
-      texto: "Vigilantes treinados e equipados com ferramentas de última geração, exercendo a vigilância das instalações conforme a necessidade do cliente e a legislação vigente." },
-    { img: "assets/images/sv/8.jpg",  titulo: "DIRF / RAIS",
-      texto: "Conferência e entrega da DIRF e da RAIS com os dados em comum corretamente declarados, evitando questionamentos ou autuações por parte da fiscalização." },
-    { img: "assets/images/sv/9.jpg",  titulo: "Cálculo de Férias",
-      texto: "A concessão de férias preserva a saúde do empregado e evita o cansaço. Cuidamos do cálculo correto para que tudo esteja em conformidade com a legislação." },
-    { img: "assets/images/sv/10.jpg", titulo: "Admissão e Rescisão",
-      texto: "Conduzimos os processos de admissão e rescisão de forma eficiente e adequada à legislação e aos objetivos da empresa — etapas decisivas para o sucesso do negócio." }
-  ];
-
-  function montarServicos() {
-    var grid = document.getElementById("grid-servicos");
-    if (!grid) return;
-    grid.innerHTML = SERVICOS.map(function (s) {
-      return '' +
-        '<article class="reveal group overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">' +
-          '<div class="relative h-48 overflow-hidden">' +
-            '<img src="' + s.img + '" alt="' + s.titulo + '" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />' +
-            '<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>' +
-          '</div>' +
-          '<div class="flex flex-col flex-1 p-6">' +
-            '<h3 class="text-lg font-semibold text-slate-900 group-hover:text-brand transition">' + s.titulo + '</h3>' +
-            '<p class="mt-3 text-sm leading-relaxed flex-1">' + s.texto + '</p>' +
-            '<a href="#contato" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:gap-2.5 transition-all">Solicitar orçamento' +
-              '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>' +
-          '</div>' +
-        '</article>';
-    }).join("");
-    observarReveal();
-  }
-
   /* ---------- Header dinâmico ---------- */
   function initHeader() {
     var header = document.getElementById("header");
@@ -194,7 +147,6 @@
 
   /* ---------- Boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
-    montarServicos();
     initHeader();
     initMenuMobile();
     initModal();

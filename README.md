@@ -31,20 +31,25 @@ departamento pessoal e segurança.
 
 O site foi **totalmente recriado** a partir de um template antigo (jQuery + Bootstrap +
 GSAP), dando lugar a uma versão **moderna, leve e responsiva**, construída com Tailwind CSS
-e JavaScript puro, sem bibliotecas pesadas e sem etapa de build.
+e JavaScript puro, sem bibliotecas pesadas.
 
 ---
 
 ## ✨ O que foi implementado
 
-- 🔹 **One-page responsivo** com seções de Início, Sobre, Serviços e Contato
+- 🔹 **One-page responsivo** com seções de Início, Sobre, Serviços, FAQ e Contato
 - 🔹 **Header dinâmico** que muda de transparente para sólido (e troca o logo) ao rolar
-- 🔹 **11 serviços** gerados dinamicamente a partir de um array em JavaScript
+- 🔹 **7 serviços** escritos direto no HTML — indexáveis por buscadores e por
+  crawlers de IA que não executam JavaScript
+- 🔹 **FAQ** em `<details>/<summary>` nativo, sem JS, com marcação `FAQPage`
 - 🔹 **Animações de scroll** suaves com `IntersectionObserver` (nativo, sem libs)
 - 🔹 **Dois formulários** (Contato e Trabalhe Conosco) enviados via `fetch` com validação nativa
 - 🔹 **Modal** de envio de currículo com upload de arquivo
 - 📱 **Menu mobile** e **botão flutuante de WhatsApp**
-- 🔎 **SEO completo** — meta tags, Open Graph, Twitter Card e dados estruturados (JSON-LD)
+- 🔎 **SEO completo** — meta tags, Open Graph, Twitter Card e dados estruturados
+  (`ProfessionalService` + `WebSite` + `FAQPage` em um `@graph`)
+- 🤖 **Descoberta por IA** — `llms.txt`, Content Signals no `robots.txt` e header `Link`
+- ⚡ **CSS do Tailwind compilado** (~22 KB minificados) no lugar do Play CDN
 - 🗺️ **Mapa do Google** integrado e contador de anos de experiência automático
 
 ---
@@ -54,11 +59,12 @@ e JavaScript puro, sem bibliotecas pesadas e sem etapa de build.
 | Tecnologia | Uso |
 |---|---|
 | HTML5 | Estrutura semântica da página |
-| Tailwind CSS (CDN) | Estilização utilitária e responsividade |
-| JavaScript (vanilla) | Interatividade, serviços, formulários e animações |
+| Tailwind CSS 3 (compilado) | Estilização utilitária e responsividade |
+| JavaScript (vanilla) | Interatividade, formulários e animações |
 | Google Fonts | Tipografia (Montserrat + Inter) |
-| Schema.org (JSON-LD) | Dados estruturados para SEO local |
+| Schema.org (JSON-LD) | Dados estruturados para SEO local e resposta de IA |
 | Google Maps | Localização da empresa |
+| Apache (`.htaccess`) | Redirects canônicos, cache, compressão e cabeçalhos |
 
 ---
 
@@ -66,15 +72,23 @@ e JavaScript puro, sem bibliotecas pesadas e sem etapa de build.
 
 ```
 public_html/
-├── index.html          # Página única (Início, Sobre, Serviços, Contato)
+├── index.html          # Página única (Início, Sobre, Serviços, FAQ, Contato)
+├── 404.html            # Página de erro personalizada (noindex)
 ├── fale.html           # Redirect legado → home
-├── robots.txt          # Diretrizes para crawlers
+├── .htaccess           # Redirects canônicos, cache, gzip e cabeçalhos
+├── robots.txt          # Diretrizes para crawlers + Content Signals
 ├── sitemap.xml         # Mapa do site
-├── README.md
+├── llms.txt            # Resumo em markdown para agentes de IA
+├── site.webmanifest    # Manifest do site
+├── tailwind.config.js  # Config do build de CSS
+├── package.json        # Scripts build:css / watch:css
 └── assets/
+    ├── css/
+    │   ├── src.css     # Fonte: diretivas do Tailwind + estilos próprios
+    │   └── site.css    # Compilado e minificado (versionado)
     ├── js/
     │   └── site.js     # Toda a interatividade do site
-    └── images/         # Logos, fotos dos serviços (pasta sv/) e preview
+    └── images/         # Logos, favicon, fotos dos serviços (sv/) e OG image
 ```
 
 ---
@@ -99,10 +113,34 @@ public_html/
 
 ---
 
+## 🎨 Build do CSS
+
+O `assets/css/site.css` **é versionado**, então um clone limpo já renderiza sem rodar
+nada. Só é preciso recompilar ao mexer em classes do Tailwind:
+
+```bash
+npm install
+npm run build:css     # gera o site.css minificado
+npm run watch:css     # recompila a cada alteração, durante o desenvolvimento
+```
+
+> ⚠️ Classes próprias que definem `background-image` precisam ficar dentro de
+> `@layer components` no `src.css`. Fora dele, elas vencem as utilities do Tailwind
+> (`bg-gradient-to-br` e afins) e apagam o fundo do elemento.
+
+---
+
 ## 📦 Deploy
 
-Publicar o conteúdo da pasta na **raiz** (`public_html`) do servidor web. Os caminhos são
-relativos, portanto a pasta deve ser servida como raiz do domínio.
+Publicar o conteúdo da pasta na **raiz** (`public_html`) do servidor web. Os caminhos do
+`index.html` são relativos, portanto a pasta deve ser servida como raiz do domínio.
+
+> ⚠️ **Antes de subir o `.htaccess`:** já existe um arquivo `.htaccess` no servidor que
+> não está neste repositório. Baixe o do servidor e junte as regras com as daqui — a
+> hospedagem costuma colocar regras próprias ali.
+
+Lembre-se de enviar também `assets/images/og-preview.png` e `assets/images/favicon.png`,
+que são novos.
 
 ---
 

@@ -1,0 +1,66 @@
+# =====================================================================
+# Conectividade Terceirizações — configuração Apache
+#
+# ATENÇÃO: já existe um .htaccess neste servidor que NÃO está no repositório
+# (um pedido a /.htaccess responde 403 enquanto um arquivo inexistente
+# responde 404). Baixe o arquivo do servidor e junte as regras dele com as
+# daqui ANTES de subir — hospedagem costuma colocar regras próprias ali.
+#
+# Tudo está dentro de <IfModule> de propósito: se o módulo não existir na
+# hospedagem, o site inteiro cairia com erro 500.
+# =====================================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # http -> https (cobre hospedagem com e sem proxy/CDN)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # sem www -> com www (forma canônica do site)
+    RewriteCond %{HTTP_HOST} ^conectividadeltda\.com\.br$ [NC]
+    RewriteRule ^ https://www.conectividadeltda.com.br%{REQUEST_URI} [R=301,L]
+
+    # página legada
+    RewriteRule ^fale\.html$ / [R=301,L]
+</IfModule>
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+    AddCharset UTF-8 .html .css .js .json .xml .txt .webmanifest
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+    AddOutputFilterByType DEFLATE application/manifest+json
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    # HTML sempre fresco
+    ExpiresByType text/html              "access plus 0 seconds"
+    # CSS/JS com cache curto: o deploy é manual e o nome do arquivo não muda,
+    # então cache longo faria o visitante continuar vendo a versão antiga.
+    ExpiresByType text/css               "access plus 1 day"
+    ExpiresByType application/javascript "access plus 1 day"
+    ExpiresByType image/png              "access plus 1 month"
+    ExpiresByType image/jpeg             "access plus 1 month"
+    ExpiresByType image/svg+xml          "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Aponta agentes de IA para o resumo em markdown
+    <FilesMatch "^index\.html$">
+        Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    </FilesMatch>
+</IfModule>

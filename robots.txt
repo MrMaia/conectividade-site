@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Content Signals: permite que buscadores indexem e que assistentes de IA
+# citem o site nas respostas, mas não autoriza uso para treinar modelos.
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
 Sitemap: https://www.conectividadeltda.com.br/sitemap.xml
